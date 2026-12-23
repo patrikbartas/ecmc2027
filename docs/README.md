@@ -11,6 +11,7 @@ Znalostná báza k projektu. Cieľ: aby sa dal web stavať bez toho, aby si mi z
 | [05-rozsah-webu.md](05-rozsah-webu.md) | Plánovaný rozsah nášho webu, mapa, registrácie, platby |
 | [06-otvorene-otazky.md](06-otvorene-otazky.md) | Čo ešte potrebujem vedieť od teba / od organizátorov |
 | [07-email.md](07-email.md) | E-mail `info@ecmc2027.com`: návod na napojenie na spoločný Gmail, čo v DNS nemeniť |
+| [08-obsah-starych-webov.md](08-obsah-starych-webov.md) | Čo písali weby 2025 a 2026, sponzorské úrovne, platby bez Stripe, osnova našich textov |
 | [ideas/](ideas/) | Produktové nápady, ktoré ešte nie sú rozhodnuté |
 | [zdroje.md](zdroje.md) | Odkazy na všetko, z čoho som čerpal |
 
