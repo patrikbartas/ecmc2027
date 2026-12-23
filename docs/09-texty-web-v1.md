@@ -190,6 +190,14 @@ Bez prvých štyroch to nemôže ísť sponzorom.
 9. Kto môže ísť main race, prilba, brzdy na trati
 10. Dobrovoľníci a vlastné akcie iných partií
 
+## Čo ešte overíme my
+
+1. Je Bratislava naozaj 31. ročník? Potvrdiť v IFBMA
+2. Vlak z Viedne: cena a pravidlá pre bicykle u ÖBB
+3. Vedie EuroVelo 6 priamo cez mesto?
+4. Prilba mimo obce: čo bude platiť v lete 2027
+5. Brzdy a svetlá na bicykli: presné znenie vyhlášky
+
 ## Zdroje k faktom o Bratislave
 
 - Vlak z Viedne 56 minút, miesta pre bicykle: [Seat61](https://seat61.com/trains-and-routes/vienna-to-bratislava-by-train.htm)

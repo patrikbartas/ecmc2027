@@ -7,7 +7,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:48px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 ui-sans-serif,system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
-header,section,aside,footer{max-width:1080px;margin:auto;padding:clamp(36px,6vw,72px) max(5vw,20px)}
+header,section,aside>div,footer{max-width:1080px;margin:auto;padding:clamp(36px,6vw,72px) max(5vw,20px)}
 header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px;align-items:center}
 .logo{width:min(100%,240px);aspect-ratio:91.99/117.42;background:var(--ink);-webkit-mask:var(--l) center/contain no-repeat;mask:var(--l) center/contain no-repeat;--l:url(logo.svg)}
 h1,h2{font-size:clamp(30px,4.6vw,44px);line-height:1.08;margin:0;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
@@ -23,7 +23,7 @@ dl div{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:16px;padding:1
 mark{font-size:15px;line-height:1.45;padding:2px 7px;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .team{background:#b2000e;color:#fff}.check{background:#fece00;color:#000}
 .leg{font-size:15px}.leg mark{margin-right:4px}
-aside{border-top:1px solid var(--line)}aside ol{margin:20px 0 0;padding-left:1.4em}aside li{padding:4px 0}
+aside p{margin:16px 0 0}nav a.team{padding-inline:10px}aside ol{margin:20px 0 0;padding-left:1.4em}aside li{padding:4px 0}
 footer{border-top:1px solid var(--line)}
 @media(max-width:640px){header,section{grid-template-columns:minmax(0,1fr)}.logo{width:150px}dl div{grid-template-columns:minmax(0,1fr);gap:0}}
 </style></head><body>
@@ -31,7 +31,7 @@ footer{border-top:1px solid var(--line)}
 <h1>European Cycle Messenger Championships 2027</h1><p><strong>Bratislava, 1–4 July 2027</strong></p><p>Four days of racing, riding, eating and sleeping too little. The people who deliver Europe's cities
 by bike are coming to Bratislava, and you are invited.</p>
 <p class="leg" lang="sk">Návrh textov, nie dizajn. <mark class="team"><b>Tím</b></mark> musí dodať tím. <mark class="check"><b>Overiť</b></mark> treba skontrolovať.</p></div></header>
-<nav aria-label="Sections"><div><a href="#what-is-ecmc">What is ECMC?</a><a href="#why-bratislava">Why Bratislava?</a><a href="#four-days">Four days</a><a href="#the-races">The races</a><a href="#for-sponsors">For sponsors</a><a href="#join-in">Join in</a><a href="#faq">FAQ</a><a href="#awareness">Awareness</a><a href="#otazky" lang="sk">Otázky pre tím</a></div></nav>
+<nav aria-label="Sections"><div><a href="#what-is-ecmc">What is ECMC?</a><a href="#why-bratislava">Why Bratislava?</a><a href="#four-days">Four days</a><a href="#the-races">The races</a><a href="#for-sponsors">For sponsors</a><a href="#join-in">Join in</a><a href="#faq">FAQ</a><a href="#awareness">Awareness</a><a class="team" href="#otazky" lang="sk">Otázky pre tím</a></div></nav>
 <main><section id="what-is-ecmc"><h2>What is ECMC?</h2><div><p>Every year since 1996, bike messengers from all over Europe have met in one city to find out who is
 the best at the job. It started in Hamburg. In 2027 it comes to Slovakia for the first time, as the
 31st edition <mark class="check"><b>Overiť</b> číslo ročníka potvrdiť v IFBMA</mark>.</p>
@@ -96,7 +96,8 @@ IFBMA to od organizátorov vyžaduje.</mark></p>
 <p>Read the full Code of Conduct. <mark class="team"><b>Tím</b> návrh pripravíme podľa Salzburgu, tím ho musí schváliť</mark></p></div></section></main>
 <footer><p>info@ecmc2027.com · <a href="https://www.instagram.com/ecmc2027/">Instagram</a>
 Organised by <mark class="team"><b>Tím</b> názov OZ, až bude zapísané</mark></p></footer>
-<aside id="otazky" lang="sk"><h2>Čo potrebujeme od tímu</h2><p style="margin-top:16px">Bez prvých štyroch to nemôže ísť sponzorom.</p><ol><li>Je Nová Tržnica ako HQ dohodnutá?</li><li>Koľko ľudí čakáme, 200 alebo 300?</li><li>Sponzorské úrovne a sumy</li><li>Čo sponzorom naozaj vieme dať</li><li>Rozdelenie dní a zoznam disciplín</li><li>Ubytovanie a jedlo</li><li>Awareness tím a kontakt</li><li>Cena a začiatok registrácie</li><li>Kto môže ísť main race, prilba, brzdy na trati</li><li>Dobrovoľníci a vlastné akcie iných partií</li></ol></aside>
+<aside id="otazky" class="team" lang="sk"><div><h2>Čo potrebujeme od tímu</h2><p><strong>Interná poznámka, na web nepôjde.</strong> Bez prvých štyroch vecí to nemôže ísť sponzorom.</p><ol><li>Je Nová Tržnica ako HQ dohodnutá?</li><li>Koľko ľudí čakáme, 200 alebo 300?</li><li>Sponzorské úrovne a sumy</li><li>Čo sponzorom naozaj vieme dať</li><li>Rozdelenie dní a zoznam disciplín</li><li>Ubytovanie a jedlo</li><li>Awareness tím a kontakt</li><li>Cena a začiatok registrácie</li><li>Kto môže ísť main race, prilba, brzdy na trati</li><li>Dobrovoľníci a vlastné akcie iných partií</li></ol></div></aside>
+<aside class="check" lang="sk"><div><h2>Čo ešte overíme my</h2><p><strong>Interná poznámka, na web nepôjde.</strong> Od tímu tu netreba nič, ale ak niekto odpoveď vie, napíšte.</p><ol><li>Je Bratislava naozaj 31. ročník? Potvrdiť v IFBMA</li><li>Vlak z Viedne: cena a pravidlá pre bicykle u ÖBB</li><li>Vedie EuroVelo 6 priamo cez mesto?</li><li>Prilba mimo obce: čo bude platiť v lete 2027</li><li>Brzdy a svetlá na bicykli: presné znenie vyhlášky</li></ol></div></aside>
 <script>
 // Podčiarkne v lište sekciu, v ktorej práve si, a na telefóne ju posunie do záberu
 const bar=document.querySelector('nav div'),links=[...bar.children],parts=links.map(a=>document.querySelector(a.hash));

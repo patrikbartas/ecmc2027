@@ -31,8 +31,10 @@ foot=secs[-1][1]
 sid=lambda t:re.sub(r'[^a-z0-9]+','-',t.lower()).strip('-')
 nav=''.join(f'<a href="#{sid(t)}">{t}</a>' for t,_ in secs[1:-1])
 main=''.join(f'<section id="{sid(t)}"><h2>{t}</h2><div>{blocks(s)}</div></section>' for t,s in secs[1:-1])
-qs=re.findall(r'^\d+\. (.+)$',rest.split('## Zdroje')[0],flags=re.M)
-q=''.join(f'<li>{html.escape(x)}</li>' for x in qs)
+def zoznam(nadpis):
+    cast=rest.split('## '+nadpis)[1].split('\n## ')[0]
+    return ''.join(f'<li>{html.escape(x)}</li>' for x in re.findall(r'^\d+\. (.+)$',cast,flags=re.M))
+q,over=zoznam('Čo potrebujeme od tímu'),zoznam('Čo ešte overíme my')
 page=f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
@@ -42,7 +44,7 @@ page=f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 :root[data-theme=light]{{color-scheme:light}}:root[data-theme=dark]{{color-scheme:dark}}
 *{{box-sizing:border-box;min-width:0}}html{{scroll-padding-top:48px}}
 body{{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 ui-sans-serif,system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}}
-header,section,aside,footer{{max-width:1080px;margin:auto;padding:clamp(36px,6vw,72px) max(5vw,20px)}}
+header,section,aside>div,footer{{max-width:1080px;margin:auto;padding:clamp(36px,6vw,72px) max(5vw,20px)}}
 header{{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px;align-items:center}}
 .logo{{width:min(100%,240px);aspect-ratio:91.99/117.42;background:var(--ink);-webkit-mask:var(--l) center/contain no-repeat;mask:var(--l) center/contain no-repeat;--l:url(logo.svg)}}
 h1,h2{{font-size:clamp(30px,4.6vw,44px);line-height:1.08;margin:0;font-weight:700;letter-spacing:-.02em;text-wrap:balance}}
@@ -58,17 +60,18 @@ dl div{{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:16px;padding:
 mark{{font-size:15px;line-height:1.45;padding:2px 7px;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}}
 .team{{background:#b2000e;color:#fff}}.check{{background:#fece00;color:#000}}
 .leg{{font-size:15px}}.leg mark{{margin-right:4px}}
-aside{{border-top:1px solid var(--line)}}aside ol{{margin:20px 0 0;padding-left:1.4em}}aside li{{padding:4px 0}}
+aside p{{margin:16px 0 0}}nav a.team{{padding-inline:10px}}aside ol{{margin:20px 0 0;padding-left:1.4em}}aside li{{padding:4px 0}}
 footer{{border-top:1px solid var(--line)}}
 @media(max-width:640px){{header,section{{grid-template-columns:minmax(0,1fr)}}.logo{{width:150px}}dl div{{grid-template-columns:minmax(0,1fr);gap:0}}}}
 </style></head><body>
 <header><div class="logo" role="img" aria-label="ECMC 2027 Bratislava"></div><div>
 <h1>European Cycle Messenger Championships 2027</h1><p><strong>Bratislava, 1–4 July 2027</strong></p>{blocks(intro)}
 <p class="leg" lang="sk">Návrh textov, nie dizajn. <mark class="team"><b>Tím</b></mark> musí dodať tím. <mark class="check"><b>Overiť</b></mark> treba skontrolovať.</p></div></header>
-<nav aria-label="Sections"><div>{nav}<a href="#otazky" lang="sk">Otázky pre tím</a></div></nav>
+<nav aria-label="Sections"><div>{nav}<a class="team" href="#otazky" lang="sk">Otázky pre tím</a></div></nav>
 <main>{main}</main>
 <footer>{blocks(foot)}</footer>
-<aside id="otazky" lang="sk"><h2>Čo potrebujeme od tímu</h2><p style="margin-top:16px">Bez prvých štyroch to nemôže ísť sponzorom.</p><ol>{q}</ol></aside>
+<aside id="otazky" class="team" lang="sk"><div><h2>Čo potrebujeme od tímu</h2><p><strong>Interná poznámka, na web nepôjde.</strong> Bez prvých štyroch vecí to nemôže ísť sponzorom.</p><ol>{q}</ol></div></aside>
+<aside class="check" lang="sk"><div><h2>Čo ešte overíme my</h2><p><strong>Interná poznámka, na web nepôjde.</strong> Od tímu tu netreba nič, ale ak niekto odpoveď vie, napíšte.</p><ol>{over}</ol></div></aside>
 <script>
 // Podčiarkne v lište sekciu, v ktorej práve si, a na telefóne ju posunie do záberu
 const bar=document.querySelector('nav div'),links=[...bar.children],parts=links.map(a=>document.querySelector(a.hash));
@@ -84,4 +87,4 @@ addEventListener('scroll',mark,{{passive:true}});addEventListener('resize',mark)
 </script>
 </body></html>'''
 open(R+'sandbox.html','w').write(page)
-print(page.count('<mark class="team"')-1,page.count('<mark class="check"')-1,len(qs),[t for t,_ in secs],'**' in page.split('</style>')[1])
+print(page.count('<mark class="team"')-1,page.count('<mark class="check"')-1,q.count('<li>'),over.count('<li>'),[t for t,_ in secs],'**' in page.split('</style>')[1])
