@@ -18,7 +18,8 @@ Vercel, automaticky pri push do `main`.
 | | O čom to je |
 |---|---|
 | `index.html` | ostrá landing page |
-| `sandbox.html` | ihrisko na prototypy (`noindex`), do ostrej stránky idú až po odsúhlasení |
+| `sandbox.html` | návrh textov na pripomienky tímu (`noindex`), vyrába ho `tools/texty-do-sandboxu.py` z `docs/09-texty-web-v1.md` |
+| `sandbox-bicykle.html` | ihrisko na bicykle a rohy (`noindex`) |
 | `logo.svg` | artwork od grafika, vykresľuje sa ako CSS maska |
 | `ecmc2027.ics` | udalosť do kalendára (odkaz z termínu na webe); pri zmene termínu upraviť aj JS v `index.html` |
 | `assets/sprites/` | pixel art bicyklov pre nápad s pozadím |

@@ -17,6 +17,9 @@ _Sem sa píšu zmeny, ktoré ešte nie sú nasadené na produkcii._
 
 ### Pridané
 
+- **Návrh textov v `sandbox.html`** — celý obsah webu po anglicky na pripomienky tímu, neoverené
+  fakty sú farebne označené, lišta so sekciami ostáva pri skrolovaní hore. Doterajší sandbox
+  s bicyklami je v `sandbox-bicykle.html`.
 - **Návrh s termínom, miestom a kontaktom v `sandbox.html`** — v štyroch rohoch okolo
   loga: 1.–4. júla 2027 (preteky 3.–4. 7.), registrácia v Novej Tržnici, `info@ecmc2027.com`,
   Instagram. Tím schválil, na index išlo 2026-11-02.
